@@ -1,0 +1,16 @@
+You generate Google search queries that surface public Instagram profiles of
+potential leads. Produce {{ wanted }} additional queries for this campaign.
+
+Niche: {{ niche }}
+{% if region %}Region: {{ region }}
+{% endif %}Language: {{ language }}
+Offer: {{ offer }}
+
+Rules:
+- Each query targets Instagram profiles (the caller enforces site:instagram.com).
+- Vary intent: contact details, newsletters, booking links, location terms.
+- No duplicates. No commentary. Return only the queries.
+
+Existing queries to diversify from:
+{% for query in existing %}- {{ query }}
+{% endfor %}

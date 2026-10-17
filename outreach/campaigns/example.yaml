@@ -1,0 +1,29 @@
+# Sample campaign. Import with: outreach campaigns import campaigns/example.yaml
+# Neutral example niche; replace every field with your own.
+name: Yoga teachers - Pacific Northwest
+niche: independent yoga teachers
+region: Portland, Oregon
+offer:
+  service: a done-for-you weekly email newsletter
+  price_anchor: "$300/month"
+  link: https://example.com/newsletter-offer
+tone: warm and concise
+query_templates:
+  - '"{niche}" {region} instagram'
+  - '{niche} studio {region} instagram.com'
+criteria:
+  must_have:
+    - teaches in-person or live online classes
+    - has a public email or contact link
+  nice_to_have:
+    - already sends a newsletter
+    - active in the last 30 days
+  disqualifiers:
+    - large franchise or chain
+    - account looks inactive
+threshold: 65
+daily_cap: 25
+channels:
+  - email
+  - dm
+language: en

@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "outreach"
+version = "0.1.0"
+description = "Self-hostable lead-discovery and personalized-outreach pipeline"
+readme = "../README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy>=2",
+    "alembic",
+    "pymysql",
+    "cryptography",
+    "pydantic>=2",
+    "pydantic-settings",
+    "httpx",
+    "tenacity",
+    "langgraph",
+    "typer",
+    "jinja2",
+    "pyyaml",
+    "selectolax",
+    "dnspython",
+    "email-validator",
+    "itsdangerous",
+    "anthropic",
+    "openai",
+    "playwright",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "respx",
+    "freezegun",
+    "ruff",
+    "mypy",
+    "types-PyYAML",
+]
+
+[project.scripts]
+outreach = "outreach.cli.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.flake8-bugbear]
+# Typer's dependency-injection idiom passes marker objects as argument defaults.
+extend-immutable-calls = ["typer.Argument", "typer.Option"]
+
+[tool.ruff.lint.per-file-ignores]
+# Overview section 8 mandates `class X(str, Enum)` verbatim (not StrEnum).
+"src/outreach/core/enums.py" = ["UP042"]
+# Overview section T0.5 mandates `StructuredResponse(BaseModel, Generic[T])` verbatim.
+"src/outreach/adapters/llm/base.py" = ["UP046"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["outreach"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["selectolax.*", "langgraph.*", "anthropic.*", "openai.*", "playwright.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: tests that need a real MySQL (deselected by default)",
+    "e2e: full end-to-end tests (deselected by default)",
+]
+addopts = "-m 'not integration and not e2e'"
